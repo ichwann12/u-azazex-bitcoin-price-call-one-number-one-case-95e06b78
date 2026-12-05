@@ -20,6 +20,11 @@ function main(): void {
   if (FORECAST.length < 1 || FORECAST.length > 280) {
     throw new Error(`forecast is ${FORECAST.length} chars, must be 1-280`);
   }
+  // The bounty needs one price, one time and one case in the line:
+  // fail loudly instead of writing a malformed entry.
+  if (!/\$\d[\d,]*/.test(FORECAST) || !/21:00 WIB/.test(FORECAST)) {
+    throw new Error("forecast must name a dollar price and the 21:00 WIB target time");
+  }
   mkdirSync(outDir, { recursive: true });
   const outPath = join(outDir, "entry.txt");
   writeFileSync(outPath, FORECAST, "utf8");
