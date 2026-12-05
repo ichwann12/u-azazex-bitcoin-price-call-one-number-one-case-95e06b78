@@ -1,18 +1,18 @@
 // Bitcoin Price Call: One Number, One Case
 // Writes a single 280-character BTC/USD forecast for 21:00 WIB
 // (14:00 UTC) on 5 December 2026 to $MAKEFUN_OUTPUT_DIR/entry.txt.
-// The call is fixed at build time from market evidence gathered on
-// 5 Dec 2026 ~07:00 WIB: BTC had crashed ~24% in four days
-// ($59,552 on 1 Dec -> $44,995 yearly low on 4 Dec), breaking $50,000
-// and the ~$52,900 realised price, on quantum-scare / AI-selloff
-// driven selling with ~$4B realised losses on 3 Dec. The forecast
-// calls a relief bounce off the $45,000 support shelf, capped below
-// the $50,000 round-number resistance, with an explicit invalidator.
+// REVISED 5 Dec 2026 ~08:00 WIB: the first call ($46,800 bounce off
+// $45,000 support) went stale within the hour — the $45,000 shelf
+// broke on an hourly close at $44,047 (01:00 UTC) and BTC fell to
+// $44,029, below the old $44,995 yearly low, -16.8% in 24h. The
+// revised call follows the breakdown: capitulation selling is
+// accelerating with no dip buyers yet, sliding toward the $42,000
+// shelf, with an explicit invalidator if support is reclaimed.
 import { mkdirSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 
 const FORECAST =
-  "Bitcoin: $46,800 at 21:00 WIB, 5 Dec 2026. After crashing 24% in four days to the $44,995 yearly low, selling is exhausted at $45,000 support and dip buyers step in; the relief bounce stalls below $50,000 resistance. Wrong if an hourly close breaks $44,500, opening $42,000.";
+  "Bitcoin: $42,500 at 21:00 WIB, 5 Dec 2026. The $45,000 support broke on an hourly close at $44,047; BTC fell to $44,029, below the old yearly low, and capitulation selling is accelerating with no buyers yet toward the $42,000 shelf. Wrong if an hourly close reclaims $45,000.";
 
 function main(): void {
   const outDir =
